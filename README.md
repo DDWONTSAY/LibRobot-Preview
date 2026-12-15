@@ -8,6 +8,15 @@ This package includes English documentation. The app, commands, and sample data 
 
 ![LibRobot showing the 3D humanoid, command input, and action queue](console.png)
 
+## Help improve LibRobot
+
+We need your feedback to make LibRobot more useful. [Open an issue](https://github.com/DDWONTSAY/LibRobot-Preview/issues/new) in English or Chinese to report a bug, suggest a feature, or offer help with testing or translation.
+
+- **Trying the preview?** Tell us what you tried, what you expected, and what happened. For bugs, include your LibRobot and Windows versions and the steps to reproduce the problem.
+- **Working in robotics or industrial engineering?** Describe a task you want to simulate, a motion that looks unrealistic, or a step missing from the workflow.
+
+Issues are public. Please use fictional examples and leave out personal information, workplace footage, and confidential production data.
+
 ## Run the preview
 
 1. Check that your PC has .NET Framework 4.6.2 or later and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
