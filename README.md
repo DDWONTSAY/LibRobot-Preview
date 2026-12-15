@@ -1,40 +1,50 @@
-# LibRobot · Windows 公开预览版
+# LibRobot
 
-在电脑上给人形机器人下达动作指令，观察它如何拆解任务、规划路线和搬运工件。也可以单独使用工业作业和现场分析工具，比较工序用时。无需连接机器人。
+LibRobot is a Windows simulator for humanoid robots. Give the robot a command, watch it plan a route, and compare the target and simulated angles at each joint. You can also design two-handed tasks and measure work cycles without connecting a robot.
 
-**[下载 v0.20.0 · Windows x64](https://github.com/DDWONTSAY/LibRobot-Preview/releases/download/v0.20.0/LibRobot-v0.20.0-win-x64.zip)**　·　[版本说明与 SHA-256](https://github.com/DDWONTSAY/LibRobot-Preview/releases/tag/v0.20.0)
+**[Download v0.20.0 for Windows x64](https://github.com/DDWONTSAY/LibRobot-Preview/releases/download/v0.20.0/LibRobot-v0.20.0-win-x64-en-docs.zip)** · [Release notes and SHA-256](https://github.com/DDWONTSAY/LibRobot-Preview/releases/tag/v0.20.0)
 
-解压下载的 ZIP，双击 `LibRobot.exe`。需要 .NET Framework 4.6.2 或更新版本及 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。预览版未做代码签名，Windows 可能提示发布者未知。请核对下载来源和 SHA-256，遵循设备的安全设置。
+This package includes English documentation. The app, commands, and sample data are in Simplified Chinese. The guide pairs each English instruction with the label you’ll see on screen.
 
-![本体控制台中的三维机器人、动作队列与关节反馈](console.png)
+![LibRobot showing the 3D humanoid, command input, and action queue](console.png)
 
-## 第一次运行
+## Run the preview
 
-1. 点「正面」，再点右上角的问号。选择「走三步后挥手」，查看右侧动作队列。此时机器人仍站在原地。
-2. 点「执行指令」。机器人走三步后用右手挥手，左右以机器人自身为准。展开「关节反馈」可以对照目标角与仿真角度。
-3. 进入「微型世界」，在默认布局下输入 `双手搬运蓝件到 A 区`，选 12× 并执行。点「跟随」观察抓取、行走和放置。
+1. Check that your PC has .NET Framework 4.6.2 or later and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+2. Compare the ZIP’s SHA-256 with the value on the release page. The executable is unsigned, so Windows may show an unknown publisher warning. Follow your device’s security policy.
+3. Extract the ZIP and double-click `LibRobot.exe`.
 
-## 比较两条路线
+## Try your first command
 
-在「微型世界」先回到起点。若有自定义布局，请先导出备份。点「编辑场景 → 导入 JSON」，选择下列文件，点「应用布局」后选 B 区。只看路线预览即可。
+1. Select **Front** (正面), then the **?** in the upper right. Choose **Walk three steps and wave** (走三步后挥手). Review the action queue on the right. The robot waits for you to start.
+2. Select **Execute** (执行指令). The robot takes three steps and waves its right hand. Left and right refer to the robot’s perspective. Expand **Joint feedback** (关节反馈) to compare target and simulated angles.
+3. Open **Mini World** (微型世界) with the default layout. Paste `双手搬运蓝件到 A 区` into the command box to carry the blue part to Zone A with both hands. Set the speed to **12×**, select **Execute**, then **Follow** (跟随) to watch the robot pick up, carry, and place the part.
 
-| 示例文件 | 预期结果 |
+## Compare two routes
+
+In Mini World, return to the starting point (回起点). Export any custom layout you want to keep. Choose **Edit scene** (编辑场景) → **Import JSON** (导入 JSON), open a file from the `samples` folder, and select **Apply layout** (应用布局). Select Zone B to preview the route without moving the robot.
+
+| Sample | What to look for |
 | --- | --- |
-| [scene-open.json](samples/scene-open.json) | 周转箱已移开，可以直达 B 区。 |
-| [scene-closed.json](samples/scene-closed.json) | 通道被封住，系统报告没有可用通道。可在编辑器中移走一个周转箱再试。 |
+| [scene-open.json](samples/scene-open.json) | The bin is out of the way. The robot can go straight to Zone B. |
+| [scene-closed.json](samples/scene-closed.json) | The bins block the aisle. The planner reports that no route is available. Move one bin and try again. |
 
-应用布局会重新布置工件，并尝试在本机保存。试完可在编辑器中选择「恢复默认布局」，再点「应用布局」。
+Applying a layout resets the parts and saves the layout locally when possible. To restore the original scene, select **Restore defaults** (恢复默认布局), then **Apply layout**.
 
-## 试用工业作业与现场分析
+## Explore industrial workflows
 
-- **双手作业**　在「工业作业」点「单步」查看左右手的配合。默认示例为 17 MOD，按每 MOD 0.129 秒换算，共 2.193 秒。
-- **文字工序**　在「导入作业」打开 [inspection.csv](samples/inspection.csv)，点「校验并加载」。三步依次为核对料号、外观检查和记录结果，合计 10 秒，另计人工确认等待。这个表只提供提示和计时。
-- **测量周期**　在「现场分析」直接点「开始分析」，约 7 秒后点「结束」。内置合成场景会给出约 4 秒的候选周期，无需摄像头。实际观测时应复核进区标记、操作手和遮挡情况。
+- **Two-handed tasks.** In **Industrial operations** (工业作业), select **Step** (单步) to see how the hands work together. The default task takes 17 MOD. At 0.129 seconds per MOD, that gives a standard time of 2.193 seconds.
+- **Inspection checklist.** Choose **Import task** (导入作业), open [inspection.csv](samples/inspection.csv), and select **Validate and load** (校验并加载). Checking the part number, inspecting the surface, and recording the result take 10 seconds in total, excluding time spent waiting for confirmation. The checklist provides prompts and timing only.
+- **Cycle measurement.** Open **Field analysis** (现场分析), select **Start analysis** (开始分析), and select **Finish** (结束) after about seven seconds. The built-in synthetic example should yield a cycle of about four seconds. No camera is required.
 
-## 适用范围与数据
+## Limits and local data
 
-动作按约定的中文指令解析。模型仅做本地仿真，未连接、控制或验证实体机器人。路线基于已知静态布局，重心和碰撞估计有简化，无法据此判断真实设备的安全性。无 WebGL 时部分视图回退到二维。
+LibRobot recognizes a fixed set of Chinese commands. It simulates motion locally and has not been tested on physical robots. It cannot control hardware. The planner uses a known, static layout. Its simplified balance and collision estimates cannot establish whether a real motion is safe. Some views switch to 2D when WebGL is unavailable.
 
-摄像头由用户选择并授权，姿态识别在本机运行。区域变化和腕部轨迹不能直接证明工序完成。请在离开页面前导出需要保存的记录，分享前检查其中的作业信息与轨迹数据。程序的本机配置位于 `%LOCALAPPDATA%\LibRobot`。
+Camera access requires your permission. Pose estimation runs locally. Review zone entries, hand assignments, and occlusions before using a cycle estimate. Wrist tracks alone cannot confirm that a task was completed.
 
-本仓库提供可执行预览版、使用说明与示例。LibRobot 自有部分保留所有权利，未授予开源许可。第三方组件适用[各自的许可及通知](THIRD_PARTY.md)。
+Export records you want to keep before leaving a page. Check task details and trajectory data before sharing exports. The app stores its settings under `%LOCALAPPDATA%\LibRobot`.
+
+## License
+
+All rights reserved for LibRobot’s own software and materials. This preview does not grant an open-source license. Third-party components retain their [respective licenses and notices](THIRD_PARTY.md).
